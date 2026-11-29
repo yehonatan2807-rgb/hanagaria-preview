@@ -99,6 +99,7 @@ textarea.in{min-height:64px;resize:vertical}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .small{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.small.legal{line-height:1.55}.small.legal a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 /* stage */
 .stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#d9cfc1}
@@ -138,6 +139,7 @@ textarea.in{min-height:64px;resize:vertical}
   .prog i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--p,16%);background:var(--accent);transition:width .35s var(--ease)}
   .steps{padding:8px 16px 10px}
   .step>p{display:none}
+  .step>p.legal{display:block;font-size:.78rem;margin-top:8px}/* the privacy notice stays visible on phones (privacy law, section 11) */
   .step h1,.step h2{font-size:1.85rem;margin-bottom:8px}
   .foot{padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
   .foot .btn{min-height:46px}
@@ -190,7 +192,7 @@ body.proj .tabs,body.proj .prog,body.proj .foot{display:none!important}
     <div class="tabs" role="tablist" aria-label="שלבי התכנון" id="tabs"></div>
     <div class="prog" aria-hidden="true"><span id="progT"></span><i id="progB"></i></div>
     <div class="steps">
-      <section class="projbox" id="projBox" hidden><h2 id="projT"></h2><p>תכנון ראשוני שהלקוח הכין בסטודיו. המידות להמחשה עד מדידה במקום.</p><dl class="spec" id="projSpec"></dl><div class="two"><button class="btn" id="projDl">הורדת השרטוט</button><button class="btn" id="projEdit">פתיחה לעריכה</button></div></section>
+      <section class="projbox" id="projBox" hidden><h2 id="projT"></h2><p>תכנון ראשוני שהלקוח הכין בסטודיו. המידות להמחשה בלבד.</p><dl class="spec" id="projSpec"></dl><div class="two"><button class="btn" id="projDl">הורדת השרטוט</button><button class="btn" id="projEdit">פתיחה לעריכה</button></div></section>
       <section class="step" id="p0" role="tabpanel" aria-labelledby="t0">
         <h1>מה נבנה לכם?</h1><p>מתחילים תכנון כאן. שלי ושמוליק ממשיכים אותו איתכם.</p>
         <div class="cards" id="types"></div>
@@ -200,7 +202,7 @@ body.proj .tabs,body.proj .prog,body.proj .foot{display:none!important}
         <div class="cards" id="styles"></div>
       </section>
       <section class="step" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-        <h2>מודדים את הקיר</h2><p>המידות במילימטרים. אפשר בערך, שמוליק ימדוד במקום.</p>
+        <h2>מודדים את הקיר</h2><p>המידות במילימטרים. אפשר בערך, זו רק נקודת התחלה.</p>
         <div class="subs" data-g="m"></div>
         <div id="sliders"></div>
         <div class="sb" data-g="m" data-l="חזית" id="frontBlock"><span class="lbl">חזית</span><div class="seg2"><button class="opt" data-front="doors">עם דלתות</button><button class="opt" data-front="open">פתוח</button></div></div>
@@ -227,6 +229,7 @@ body.proj .tabs,body.proj .prog,body.proj .foot{display:none!important}
         <a class="btn pri block" id="send" target="_blank" rel="noopener">שליחה בוואטסאפ לשמוליק</a>
         <div class="two"><button class="btn" id="dl">הורדת השרטוט</button><button class="btn" id="copy">העתקת קישור</button></div>
         <p class="small" id="note" role="status">ההודעה נפתחת בוואטסאפ ונשלחת רק כשלוחצים שליחה שם.</p>
+        <p class="small legal">התכנון להמחשה בלבד ואינו הצעת מחיר. הפרטים עוברים לשמוליק בוואטסאפ ומשמשים רק להכנת הצעת המחיר, ואין חובה למלא אותם. פרטים נוספים ב<a href="privacy.html">מדיניות הפרטיות</a> וב<a href="terms.html">תקנון</a>.</p>
       </section>
     </div>
     <div class="foot"><button class="btn" id="prev">הקודם</button><button class="btn pri" id="next">הבא</button></div>

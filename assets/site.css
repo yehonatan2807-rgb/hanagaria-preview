@@ -381,7 +381,7 @@ html[dir="ltr"] .hv-media::after{background:linear-gradient(to right,rgba(18,13,
   .js.motion-on .craft .process-head .sec-title{font-size:2.1rem}
   .facts b{font-size:1.4rem}
 }
-.js.motion-on .craft .process-steps li{opacity:.62}
+.js.motion-on .craft .process-steps li{opacity:.72}/* dimmed steps keep 4.9:1 contrast on the dark band (IS 5568 / WCAG 1.4.3) */
 /* video pause: tiny and out of sight. Appears on mouse-over or keyboard focus, faint on touch, stays visible while paused so the video can be resumed */
 .vid-pause,.vid-pause:hover,.vid-pause:focus-visible{width:44px;height:44px;font-size:.5rem;border:0;background:none;color:#f2e9dc}
 .vid-pause>*{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(18,13,9,.4)}
