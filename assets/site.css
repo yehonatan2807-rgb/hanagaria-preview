@@ -54,7 +54,7 @@ a{text-underline-offset:4px}
 .build .dims .l{stroke:var(--muted)}
 .build text{fill:var(--muted);font:11px var(--font-body);letter-spacing:.06em}
 @media (prefers-reduced-motion:no-preference){
-  .js.motion-on .pencil path{stroke-dasharray:1;stroke-dashoffset:1;animation:hb-draw .9s cubic-bezier(.6,0,.3,1) .35s forwards}
+  .js.motion-on .pencil svg{clip-path:inset(-8px -8px -8px 100%);animation:hb-wipe .9s cubic-bezier(.6,0,.3,1) .35s forwards}
   .js.motion-on .build .l{stroke-dashoffset:1;animation:hb-draw 1.5s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(1s + var(--d,0) * .11s)}
   .js.motion-on .build .lines{opacity:1;animation:hb-dim 1s ease 3.4s forwards}
   .js.motion-on .build .f{opacity:0;animation:hb-in .8s ease forwards;animation-delay:calc(2.5s + var(--d,0) * .13s)}
@@ -304,6 +304,7 @@ h1,h2,.sec-title{line-height:.98}
 .eyebrow{font-family:var(--font-body);font-weight:600;font-size:.8rem;letter-spacing:.16em}
 .quote blockquote,.quote:nth-child(1) blockquote,.quote:nth-child(2) blockquote{font-family:var(--font-body);font-weight:400}
 .quote:nth-child(1) blockquote,.quote:nth-child(2) blockquote{font-size:1.25rem;line-height:1.65}
+@media (max-width:640px){.quote:nth-child(1) blockquote,.quote:nth-child(2) blockquote{font-size:1.08rem}}
 .tile-name{font-size:1.9rem;line-height:1;padding-top:14px}
 .facts b{font-size:1.55rem;line-height:1}
 .btn{font-weight:600;letter-spacing:.04em}
@@ -352,7 +353,10 @@ html[dir="ltr"] .hv-media::after{background:linear-gradient(to right,rgba(18,13,
 .js.motion-on .hv-copy > h1{animation-delay:.3s}
 .js.motion-on .hv-copy > .hv-lead{animation-delay:1.3s}
 .js.motion-on .hv-copy > .btns{animation-delay:1.5s}
-.js.motion-on .hero-v .pencil path{stroke-dasharray:1;stroke-dashoffset:1;animation:hb-draw 1s cubic-bezier(.6,0,.3,1) 1s forwards}
+/* the pencil line is revealed with a clip wipe: with non-scaling-stroke the dash ignored pathLength and covered only part of the line */
+.js.motion-on .hero-v .pencil svg{clip-path:inset(-8px -8px -8px 100%);animation:hb-wipe 1s cubic-bezier(.6,0,.3,1) 1s forwards}
+html[dir="ltr"].js.motion-on .pencil svg,html[dir="ltr"].js.motion-on .hero-v .pencil svg{clip-path:inset(-8px 100% -8px -8px)}
+@keyframes hb-wipe{to{clip-path:inset(-8px)}}
 /* about: hand-plane video in the frame */
 .about-video{background:#120d09}
 .about-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -444,3 +448,11 @@ video::-webkit-media-controls-overlay-play-button { display: none !important; -w
 .demo-toast{z-index:130;max-width:min(92vw,420px);width:max-content;text-align:center;border-radius:0;background:#120d09;color:#f2e9dc;border:1px solid #cf9d5c;font-weight:600}
 /* room under the floating buttons */
 @media (max-width:960px){.site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+/* works page on phones: the page title stays bigger than the room titles; an odd gallery opens with one wide photo, so no photo is left alone in the last row */
+@media (max-width:640px){
+  .works-top .hero-title{font-size:2.75rem}
+  .page-works .sec-gallery .sec-title{font-size:2rem}
+  .gallery.cols-3 > .g-item:first-child:nth-last-child(odd){grid-column:1/-1}
+  .gallery.cols-3 > .g-item:first-child:nth-last-child(odd) .g-frame{aspect-ratio:4/3}
+  .gallery.cols-3 > .g-item:first-child:nth-last-child(odd) img{object-position:50% 62%}
+}
